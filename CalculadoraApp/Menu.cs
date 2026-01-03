@@ -19,6 +19,7 @@ namespace CalculadoraApp
                 Console.WriteLine("1 - Calculadora Simples");
                 Console.WriteLine("2 - Conversor de Medidas");
                 Console.WriteLine("3 - Calculadora IMC");
+                Console.WriteLine("4 - Conversor de Temperaturas");
                 Console.WriteLine("0 - Sair");
                 Console.WriteLine("Escolha uma opção: ");
 
@@ -43,6 +44,11 @@ namespace CalculadoraApp
                     case "3":
                         
                         CalculadoraIMC.Executar();
+                        break;
+
+                    case "4":
+
+                        ConversorTemperatura.Executar();
                         break;
 
                     case "0":
