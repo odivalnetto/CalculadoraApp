@@ -4,6 +4,7 @@ using System;
 using CalculadoraApp.Calculadoras;
 using CalculadoraApp.Calculadoras;
 
+
 namespace CalculadoraApp
 {
     class Menu
@@ -14,16 +15,23 @@ namespace CalculadoraApp
             while (true)
             {
 
-                Console.Clear();
-                Console.WriteLine(" <<< MENU PRINCIPAL >>>");
-                Console.WriteLine("1 - Calculadora Simples");
-                Console.WriteLine("2 - Conversor de Medidas");
-                Console.WriteLine("3 - Calculadora IMC");
-                Console.WriteLine("4 - Conversor de Temperaturas");
-                Console.WriteLine("0 - Sair");
-                Console.WriteLine("Escolha uma opção: ");
+                string[] menu =
+                {
+                    "<<< MENU DE CALCULADORAS >>>",
+                    "1 - Calculadora Simples",
+                    "2 - Conversor de Medidas",
+                    "3 - Calculadora de IMC",
+                    "4 - Conversor de Temperatura",
+                    "0 - Sair"
+                };
 
+                for (int i = 0; i < menu.Length; i++)
+                {
+                    Console.WriteLine(menu[i]);
 
+                }
+
+                Console.WriteLine("\nEscolha uma opção; ");
                 string opcao = Console.ReadLine();
 
 
@@ -64,7 +72,7 @@ namespace CalculadoraApp
                 }
 
 
-                Console.WriteLine(")\nPressione ENTER para voltar ao menu...");
+                Console.WriteLine("\nPressione ENTER para voltar ao menu...");
                 Console.ReadLine();
             }
         }
