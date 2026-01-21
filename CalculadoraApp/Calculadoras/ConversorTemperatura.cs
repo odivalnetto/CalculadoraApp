@@ -6,18 +6,34 @@ namespace CalculadoraApp.Calculadoras
     {
         public static void Executar()
         {
+                string[] opcoes =
+                {
+                    "1 - Celsius para Fahrenheit",
+                    "2 - Fahrenheit para Celsius"
+                };
+
             int op;
 
             do
             {
+
                 Console.Clear();
                 Console.WriteLine("<<< CONVERSOR DE TEMPERATURA >>>");
-                Console.WriteLine("1 - Celsius para Fahrenheit");
-                Console.WriteLine("2 - Fahrenheit para Celsius");
-                Console.WriteLine("0 - Voltar ao Menu Principal");
-                Console.Write("Escolha uma opção: ");
 
-                op = int.Parse(Console.ReadLine());
+                foreach (string opcao in opcoes)
+                {
+                    Console.WriteLine(opcao);
+                }
+
+                Console.WriteLine("Escolha uma opção: ");
+
+
+                if (!int.TryParse(Console.ReadLine(), out op))
+                {
+                    Console.WriteLine("Opção inválida!");
+                    Console.ReadKey();
+                    continue;
+                }
 
                 switch (op)
                 {
@@ -45,7 +61,7 @@ namespace CalculadoraApp.Calculadoras
         static void CelsiusParaFahrenheit()
         {
             Console.WriteLine("Digite a temperatura em Celsius: ");
-            double celsius = double.Parse(Console.ReadLine());
+            double celsius = double.Parse(Console.ReadLine().Trim());
 
             double fahrenheit = (celsius * 9 / 5) + 32;
 
@@ -56,7 +72,7 @@ namespace CalculadoraApp.Calculadoras
         static void FahrenheitParaCelsius()
         {
             Console.WriteLine("Digite a temperatura em Fahrenheit: ");
-            double fahrenheit = double.Parse(Console.ReadLine());
+            double fahrenheit = double.Parse(Console.ReadLine().Trim());
 
             double celsius = (fahrenheit - 32) * 5 / 9;
 
